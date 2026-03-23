@@ -11,20 +11,20 @@
   {
     "itemName": "main_goto_onmyodo",
     "imageName": "page_main_goto_onmyodo.png",
-    "roiFront": "960,590,39,36",
-    "roiBack": "960,590,120,100",
+    "roiFront": "998,618,40,35",
+    "roiBack": "893,595,254,103",
     "method": "Template matching",
-    "threshold": 0.5,
-    "description": "description"
+    "threshold": 0.8,
+    "description": "庭院前往阴阳术"
   },
   {
     "itemName": "main_goto_friends",
     "imageName": "page_main_goto_friends.png",
-    "roiFront": "845,590,55,55",
-    "roiBack": "845,590,120,100",
+    "roiFront": "886,624,45,47",
+    "roiBack": "731,600,289,92",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "description"
+    "description": "庭院前往好友"
   },
   {
     "itemName": "main_goto_daily",
@@ -38,38 +38,38 @@
   {
     "itemName": "main_goto_mall",
     "imageName": "page_main_goto_mall.png",
-    "roiFront": "663,623,33,42",
-    "roiBack": "620,590,120,100",
+    "roiFront": "663,661,41,22",
+    "roiBack": "601,613,163,78",
     "method": "Template matching",
-    "threshold": 0.5,
-    "description": "description"
+    "threshold": 0.7,
+    "description": "庭院前往商店"
   },
   {
     "itemName": "main_goto_guild",
     "imageName": "page_main_goto_guild.png",
-    "roiFront": "495,590,50,22",
-    "roiBack": "495,590,120,100",
+    "roiFront": "544,623,45,37",
+    "roiBack": "393,603,314,91",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "description"
+    "description": "庭院前往阴阳寮"
   },
   {
     "itemName": "main_goto_team",
     "imageName": "page_main_goto_team.png",
-    "roiFront": "395,590,38,48",
-    "roiBack": "395,590,120,100",
+    "roiFront": "436,642,38,34",
+    "roiBack": "339,604,247,87",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "description"
+    "description": "庭院前往组队"
   },
   {
     "itemName": "main_goto_collection",
     "imageName": "page_main_goto_collection.png",
-    "roiFront": "70,590,36,41",
-    "roiBack": "70,590,120,100",
+    "roiFront": "89,605,44,39",
+    "roiBack": "27,596,341,96",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "description"
+    "description": "庭院前往图鉴"
   },
   {
     "itemName": "check_records",

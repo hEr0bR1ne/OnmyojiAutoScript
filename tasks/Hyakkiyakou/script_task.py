@@ -255,7 +255,7 @@ class ScriptTask(GameUi, HyaSlave, SwitchOnmyoji):
             if self.appear_then_click(self.I_HSTART, interval=2):
                 continue
             if not self.appear(self.I_HSELECTED) and getattr(self, '_best_boss_button', None) is not None:
-                self.click(self._best_boss_button, interval=2) # 保险：如果因为某些原因还没处于“已选中”状态，就再点一次最佳按钮
+                self.click(self._best_boss_button, interval=2)  # 保险：如果因为某些原因还没处于“已选中”状态，就再点一次最佳按钮
                 continue
         self.device.stuck_record_add('BATTLE_STATUS_S')
         # 正式开始

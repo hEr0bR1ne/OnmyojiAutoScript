@@ -110,8 +110,8 @@
   {
     "itemName": "exploration_goto_six_gates",
     "imageName": "page_exploration_goto_six_gates.png",
-    "roiFront": "938,640,60,49",
-    "roiBack": "918,631,200,66",
+    "roiFront": "840,638,54,48",
+    "roiBack": "54,617,961,83",
     "method": "Template matching",
     "threshold": 0.65,
     "description": "探索前往六道之门"
@@ -119,8 +119,8 @@
   {
     "itemName": "exploration_goto_bondling_fairyland",
     "imageName": "page_exploration_goto_bondling_fairyland.png",
-    "roiFront": "1037,635,56,44",
-    "roiBack": "918,623,218,72",
+    "roiFront": "940,634,52,47",
+    "roiBack": "55,621,954,68",
     "method": "Template matching",
     "threshold": 0.65,
     "description": "探索前往契灵之境"
@@ -250,5 +250,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"
+  },
+  {
+    "itemName": "realm_raid_goto_shikigami_records",
+    "imageName": "page_realm_raid_goto_shikigami_records.png",
+    "roiFront": "1208,610,45,44",
+    "roiBack": "1166,520,112,198",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "突破进入式神录标志"
   }
 ]

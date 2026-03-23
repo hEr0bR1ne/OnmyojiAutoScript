@@ -388,20 +388,8 @@ class BaseExploration(GameUi, GeneralBattle, GeneralRoom, GeneralInvite, Replace
             #探索大世界界面
             if self.appear(self.I_CHECK_EXPLORATION) and not self.appear(self.I_E_SETTINGS_BUTTON):
                 break
-  
-            # 防止BOSS打完箱子刚落地，脚本就手快点退出了
-            if self.appear_then_click(self.I_BATTLE_REWARD, interval=1.5):
-                logger.info("Found battle reward during exit, picking it up.")
-                boss_timer.reset()
-                continue
-
-            if boss_timer.reached():
-                logger.warning('Exit timeout, force clicking back button')
-                boss_timer.reset()
-                self.click(self.I_UI_BACK_BLUE)
-                continue
-
-            if self.appear_then_click(self.I_E_EXIT_CONFIRM, interval=0.8):
+            if self.appear_then_click(self.I_E_EXIT_CONFIRM, interval=0.8) or \
+                    self.appear_then_click(self.I_BACK_Y, interval=0.8):
                 continue
             
             if click_yellow_button == 0:

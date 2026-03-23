@@ -204,12 +204,14 @@ class ListExtractor:
         """
         self.file = str(Path(file).resolve().relative_to((Path.cwd()).resolve()).as_posix())
         self.image_path = Path(self.file).parent.as_posix()
-        self._result = '\n\n\t# List Rule Assets\n'
+        self._result = ''
 
         if not isinstance(data, dict):
             raise TypeError("data must be dict")
 
-        self._result += self.extract(data)
+        extracted = self.extract(data)
+        if extracted:
+            self._result = '\n\n\t# List Rule Assets\n' + extracted
 
     @property
     def result(self) -> str:
@@ -221,15 +223,19 @@ class ListExtractor:
         :param data:
         :return:
         """
+        items = data.get("list", [])
+        if not items:
+            return ""
+
         width, height = 0, 0
         array: list = []
-        for item in data["list"]:
+        for item in items:
             roi_front = item["roiFront"].split(",")
             width += int(roi_front[2])
             height += int(roi_front[3])
             array.append(f'"{item["itemName"]}"')
-        width = int(width / len(data["list"]))
-        height = int(height / len(data["list"]))
+        width = int(width / len(items))
+        height = int(height / len(items))
         array = ', '.join(array)
 
         description: str = f'\t# {data["description"]} \n'
@@ -408,11 +414,9 @@ class AllAssetsExtractor:
         self.task_paths = [x for x in self.task_paths if 'Component' not in x]
         self.task_paths.extend([str(x) for x in (self.task_path / 'Component').iterdir() if x.is_dir()])
 
-        # process_map(self.work, self.task_paths, max_workers=1)
         for task_path in self.task_paths:
             me = AssetsExtractor(task_path)
             me.extract()
-
 
     @staticmethod
     def work(task_path: str):

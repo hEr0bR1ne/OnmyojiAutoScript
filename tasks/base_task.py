@@ -121,6 +121,8 @@ class BaseTask(GlobalGameAssets, CostumeBase):
         截图 引入中间函数的目的是 为了解决如协作的这类突发的事件
         :return:
         """
+        # nemu_ipc 返回为RGB
+        # 其他方式未知
         self.device.screenshot()
         # 判断勾协
         self._burst()
@@ -553,7 +555,7 @@ class BaseTask(GlobalGameAssets, CostumeBase):
             case OcrMode.DURATION:
                 appear = result == target.parse_time(target.keyword)
 
-        if interval and appear:
+        if interval:
             self.interval_timer[target.name].reset()
 
         return appear
@@ -769,14 +771,16 @@ class BaseTask(GlobalGameAssets, CostumeBase):
         点击一个按钮直到消失
         :param interval:
         :param click:
-        :return:
+        :return: True:出现并点击过, False:没有出现过
         """
+        appear_and_clicked = False
         while 1:
             self.screenshot()
             if not self.appear(click):
                 break
             elif self.appear_then_click(click, interval=interval):
-                continue
+                appear_and_clicked = True
+        return appear_and_clicked
 
     def ui_click_until_smt_disappear(self, click, stop, interval: float = 1):
         """
